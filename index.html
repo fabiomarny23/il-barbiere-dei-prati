@@ -96,8 +96,8 @@
       },
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "5",
-        "reviewCount": "16",
+        "ratingValue": "4.9",
+        "reviewCount": "40",
         "bestRating": "5",
         "worstRating": "1"
       },
@@ -175,148 +175,367 @@
 
 <!-- Preload hero image for faster LCP -->
 <link rel="preload" as="image" href="images/hero-bg.jpg"/>
+<link rel="preload" as="font" type="font/woff2" href="fonts/CameraPlainVariable.woff2" crossorigin/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
 <style>
 @font-face{font-family:'Camera';src:url('fonts/CameraPlainVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--gd:#2d5a27;--gm:#3d7a35;--gl:#5aad4e;--gp:#eef5ec;--gmt:#d4edcd;--cream:#f8f7f2;--td:#1a2e18;--tm:#4a6347;--tl:#7a9977;--gold:#c9a227;--w:#ffffff;--sh:0 4px 24px rgba(45,90,39,.12);--shl:0 12px 48px rgba(45,90,39,.2);--r:16px;--rs:10px}
+:root{--gd:#1f4a1a;--gm:#356e2e;--gl:#57a94b;--gp:#eef5ec;--gmt:#d8ead3;--cream:#faf9f4;--td:#152613;--tm:#47603f;--tl:#7d967a;--gold:#c9a227;--gold2:#e3c15f;--w:#ffffff;--ink:#0d1f0b;--sh:0 2px 8px rgba(21,38,19,.06),0 14px 36px rgba(21,38,19,.10);--shl:0 4px 16px rgba(21,38,19,.08),0 28px 72px rgba(21,38,19,.18);--r:20px;--rs:12px;--ease:cubic-bezier(.16,1,.3,1)}
 html{scroll-behavior:smooth}
 body{font-family:'Camera',system-ui,sans-serif;background:var(--cream);color:var(--td);line-height:1.6;overflow-x:hidden;padding-bottom:72px}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(248,247,242,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--gmt);padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+::selection{background:var(--gl);color:#fff}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,249,244,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(216,234,211,.8);padding:0 20px;height:66px;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .3s}
+nav.ns{box-shadow:0 8px 32px rgba(21,38,19,.10)}
 .nl{display:flex;align-items:center;gap:10px;text-decoration:none}
-.nl img{width:38px;height:38px;object-fit:contain}
-.nl-t{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gd);line-height:1.2}
+.nl img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(31,74,26,.25));transition:transform .3s var(--ease)}
+.nl:hover img{transform:rotate(-8deg) scale(1.08)}
+.nl-t{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gd);line-height:1.2;letter-spacing:.01em}
 .nl-t span{color:var(--gl)}
 .na{display:flex;gap:8px;align-items:center}
-.nig{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);text-decoration:none}
+.nig{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.nig:hover{transform:scale(1.12);box-shadow:0 6px 18px rgba(220,39,67,.35)}
 .nig svg{width:16px;height:16px;fill:white}
-.nb{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;border:1.5px solid var(--gmt);background:var(--w);color:var(--gd);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
-.nb:hover{background:var(--gp)}
-.nb.p{background:var(--gl);border-color:var(--gl);color:var(--w)}
-.nb.p:hover{background:var(--gd)}
-.sb{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--gd);display:flex;border-top:2px solid var(--gl)}
-.sb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;color:var(--w);text-decoration:none;font-size:10px;font-weight:600;gap:3px}
+.nb{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:50px;border:1.5px solid var(--gmt);background:var(--w);color:var(--gd);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:all .25s var(--ease)}
+.nb:hover{border-color:var(--gl);background:var(--gp);transform:translateY(-1px)}
+.nb.p{background:linear-gradient(135deg,var(--gl),var(--gm));border-color:transparent;color:var(--w);box-shadow:0 4px 14px rgba(87,169,75,.35)}
+.nb.p:hover{background:linear-gradient(135deg,var(--gm),var(--gd));box-shadow:0 6px 20px rgba(31,74,26,.4);transform:translateY(-1px)}
+
+/* ═══ BOTTOM BAR (mobile) ═══ */
+.sb{position:fixed;bottom:0;left:0;right:0;z-index:200;background:linear-gradient(180deg,var(--gd),#173a13);display:flex;border-top:2px solid var(--gl);box-shadow:0 -6px 24px rgba(13,31,11,.25)}
+.sb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;color:var(--w);text-decoration:none;font-size:10px;font-weight:600;gap:3px;letter-spacing:.05em;transition:background .2s}
+.sb a:active{background:rgba(255,255,255,.12)}
 .sb a .ic{font-size:18px}
 .sb a.wa{background:#25d366}
-#home{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;overflow:hidden}
-.hbg{position:absolute;inset:0;background:url('images/hero-bg.jpg') center/cover no-repeat}
-.hov{position:absolute;inset:0;background:linear-gradient(160deg,rgba(20,55,16,.84) 0%,rgba(35,80,28,.74) 45%,rgba(50,110,40,.58) 100%)}
-.hc{position:relative;z-index:2;max-width:640px}
-.hlw{margin-bottom:16px}
-.hlw img{width:80px;height:80px;object-fit:contain}
-.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.92);margin-bottom:20px;letter-spacing:.08em;text-transform:uppercase}
-.ht{font-family:'Playfair Display',serif;font-size:clamp(46px,12vw,80px);font-weight:900;color:var(--w);line-height:1.0;margin-bottom:20px}
-.ht .ac{color:#9de97d;display:block}
-.hs{font-size:17px;color:rgba(255,255,255,.87);line-height:1.7;margin-bottom:16px;max-width:480px;margin-left:auto;margin-right:auto}
-.hz{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9de97d;margin-bottom:32px;font-weight:500}
-.hcta{display:inline-flex;align-items:center;gap:10px;background:var(--w);color:var(--gd);padding:16px 32px;border-radius:50px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 8px 32px rgba(0,0,0,.25)}
-.hscr{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.12em;text-transform:uppercase;z-index:2}
-.hscrl{width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-section{padding:80px 24px}
-.con{max-width:780px;margin:0 auto}
-.sl{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600;color:var(--gl);margin-bottom:10px}
-.st{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,42px);font-weight:700;color:var(--gd);line-height:1.2;margin-bottom:14px}
-.ss{font-size:16px;color:var(--tm);line-height:1.7;max-width:540px}
+
+/* ═══ HERO ═══ */
+#home{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 24px 100px;overflow:hidden}
+.hbg{position:absolute;inset:0;background:url('images/hero-bg.jpg') center/cover no-repeat;transform:scale(1.05);animation:heroZoom 14s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hov{position:absolute;inset:0;background:linear-gradient(168deg,rgba(6,18,12,.92) 0%,rgba(12,36,26,.72) 45%,rgba(16,54,40,.42) 100%),radial-gradient(ellipse at 50% 120%,rgba(70,160,110,.18),transparent 60%)}
+.hov::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.07;pointer-events:none}
+.hc{position:relative;z-index:2;max-width:680px}
+.hc>*{animation:fadeUp .9s var(--ease) both}
+.hc>*:nth-child(2){animation-delay:.1s}
+.hc>*:nth-child(3){animation-delay:.2s}
+.hc>*:nth-child(4){animation-delay:.32s}
+.hc>*:nth-child(5){animation-delay:.42s}
+.hc>*:nth-child(6){animation-delay:.52s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hlw{margin-bottom:18px}
+.hlw img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 8px 28px rgba(0,0,0,.45))}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:7px 18px;font-size:11px;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:22px;letter-spacing:.16em;text-transform:uppercase}
+.ht{font-family:'Playfair Display',serif;font-size:clamp(50px,13vw,94px);font-weight:900;color:var(--w);line-height:.98;margin-bottom:22px;letter-spacing:-.015em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.ht .ac{display:block;background:linear-gradient(95deg,#8fe08d 10%,#cff2dd 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#9de97d}
+.hs{font-size:17px;color:rgba(255,255,255,.88);line-height:1.75;margin-bottom:18px;max-width:500px;margin-left:auto;margin-right:auto;text-wrap:balance}
+.hz{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#b9edaa;margin-bottom:34px;font-weight:600;letter-spacing:.06em}
+.hcta{display:inline-flex;align-items:center;gap:10px;background:var(--w);color:var(--gd);padding:17px 36px;border-radius:50px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 12px 44px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.08);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.hcta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 56px rgba(0,0,0,.45),0 0 0 8px rgba(255,255,255,.12)}
+.hscr{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.22em;text-transform:uppercase;z-index:2}
+.hscrl{width:1px;height:38px;background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 24px}
+.con{max-width:820px;margin:0 auto}
+.sl{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700;color:var(--gm);margin-bottom:14px}
+.sl::before{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--gm),var(--gl));border-radius:2px}
+.tc .sl::after{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--gl),var(--gm));border-radius:2px}
+.st{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,46px);font-weight:700;color:var(--gd);line-height:1.15;margin-bottom:16px;letter-spacing:-.02em;text-wrap:balance}
+.ss{font-size:16.5px;color:var(--tm);line-height:1.75;max-width:560px}
 .tc{text-align:center}
 .tc .ss{margin:0 auto}
-.statsb{background:var(--gd);padding:32px 24px}
-.stg{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
-.stn{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#9de97d;line-height:1}
-.stlb{font-size:12px;color:rgba(255,255,255,.65);margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ═══ STATS ═══ */
+.statsb{background:linear-gradient(160deg,#122b10,var(--gd) 70%,#26571f);padding:46px 24px;position:relative;overflow:hidden}
+.statsb::before{content:'';position:absolute;right:-100px;top:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(87,169,75,.28),transparent 65%);border-radius:50%;pointer-events:none}
+.statsb::after{content:'';position:absolute;left:-80px;bottom:-100px;width:280px;height:280px;background:radial-gradient(circle,rgba(87,169,75,.14),transparent 65%);border-radius:50%;pointer-events:none}
+.stg{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;position:relative;z-index:1}
+.stg>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.stn{font-family:'Playfair Display',serif;font-size:clamp(34px,7.5vw,54px);font-weight:900;line-height:1;background:linear-gradient(120deg,#8fe08d 20%,#d9f2e2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#9de97d}
+.stlb{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+
+/* ═══ SERVIZI ═══ */
 #servizi{background:var(--w)}
-.svg{display:grid;grid-template-columns:1fr;gap:14px;margin-top:44px}
-.sc{background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:24px 20px;display:flex;align-items:flex-start;gap:18px;transition:all .3s}
-.sc:hover{transform:translateY(-4px);box-shadow:var(--shl);border-color:var(--gl);background:var(--w)}
-.si{font-size:30px;flex-shrink:0;width:52px;height:52px;background:var(--w);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(45,90,39,.12)}
-.sb2 h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gd);margin-bottom:6px}
-.sb2 p{font-size:14px;color:var(--tm);line-height:1.65}
-.mc{background:linear-gradient(135deg,var(--gm),var(--gd));border-radius:var(--r);padding:40px 28px;text-align:center;margin-top:44px;box-shadow:var(--shl)}
-.mc h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--w);margin-bottom:10px}
-.mc p{font-size:15px;color:rgba(255,255,255,.8);margin-bottom:24px}
-.mc a{display:inline-flex;align-items:center;gap:8px;background:var(--w);color:var(--gd);padding:14px 28px;border-radius:50px;font-weight:600;font-size:15px;text-decoration:none}
+.svg{display:grid;grid-template-columns:1fr;gap:16px;margin-top:48px}
+.sc{position:relative;background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:26px 22px;display:flex;align-items:flex-start;gap:18px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s,background .35s;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gm),var(--gl));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.sc:hover{transform:translateY(-5px);box-shadow:var(--shl);border-color:transparent;background:var(--w)}
+.sc:hover::before{transform:scaleX(1)}
+.si{font-size:28px;flex-shrink:0;width:58px;height:58px;background:linear-gradient(145deg,var(--w),var(--gp));border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--gmt),0 4px 14px rgba(31,74,26,.10);transition:transform .35s var(--ease)}
+.sc:hover .si{transform:scale(1.1) rotate(-4deg)}
+.sb2 h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gd);margin-bottom:7px}
+.sb2 p{font-size:14px;color:var(--tm);line-height:1.7}
+.mc{position:relative;background:linear-gradient(135deg,var(--gm),var(--gd) 80%);border-radius:var(--r);padding:44px 30px;text-align:center;margin-top:48px;box-shadow:var(--shl);overflow:hidden}
+.mc::before{content:'🌿';position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(12deg);font-size:110px;opacity:.10;pointer-events:none}
+.mc h3{font-family:'Playfair Display',serif;font-size:27px;color:var(--w);margin-bottom:10px;position:relative}
+.mc p{font-size:15px;color:rgba(255,255,255,.82);margin-bottom:26px;position:relative}
+.mc a{display:inline-flex;align-items:center;gap:8px;background:var(--w);color:var(--gd);padding:15px 32px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.22);transition:transform .3s var(--ease),box-shadow .3s;position:relative}
+.mc a:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+
+/* ═══ CHI SIAMO ═══ */
 #chi-siamo{background:var(--gp)}
-.ac2{background:var(--w);border-radius:var(--r);padding:32px 24px;box-shadow:var(--sh);margin-top:36px}
-.an{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.av{width:56px;height:56px;flex-shrink:0;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:26px;border:3px solid var(--gmt)}
-.ant h4{font-family:'Playfair Display',serif;font-size:19px;color:var(--gd)}
-.ant span{font-size:13px;color:var(--tl)}
-.ac2 p{font-size:15px;color:var(--tm);line-height:1.85;margin-bottom:16px}
+.ac2{position:relative;background:var(--w);border:1px solid var(--gmt);border-radius:var(--r);padding:38px 30px;box-shadow:var(--sh);margin-top:40px}
+.ac2::before{content:'\201C';position:absolute;top:2px;right:26px;font-family:'Playfair Display',serif;font-size:120px;line-height:1;color:var(--gmt);pointer-events:none;font-weight:900}
+.an{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.ant h4{font-family:'Playfair Display',serif;font-size:20px;color:var(--gd)}
+.ant span{font-size:13px;color:var(--tl);font-weight:600;letter-spacing:.04em}
+.ac2 p{font-size:15.5px;color:var(--tm);line-height:1.9;margin-bottom:16px;position:relative}
 .ac2 p:last-child{margin-bottom:0}
-.ac2 strong{color:var(--gd);font-weight:600}
-#zone{background:var(--w)}
-.zg{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
-.zc{background:var(--gp);border:1px solid var(--gmt);border-radius:var(--r);padding:22px 20px;display:flex;align-items:center;gap:16px;transition:all .3s}
-.zc:hover{transform:translateX(6px);border-color:var(--gl);box-shadow:var(--sh)}
-.zi{font-size:26px;width:48px;height:48px;background:var(--w);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(45,90,39,.1)}
-.zb h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--gd);margin-bottom:4px}
-.zb p{font-size:13px;color:var(--tm)}
+.ac2 strong{color:var(--gd);font-weight:700}
+
+/* ═══ ZONE ═══ */
+#zone{background:var(--cream)}
+.zg{display:grid;grid-template-columns:1fr;gap:16px;margin-top:40px}
+.zc{background:var(--w);border:1px solid var(--gmt);border-radius:var(--r);padding:24px 20px;display:flex;align-items:center;gap:16px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.zc:hover{transform:translateY(-4px);border-color:var(--gl);box-shadow:var(--sh)}
+.zi{font-size:26px;width:52px;height:52px;background:var(--w);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 1px var(--gmt),0 3px 10px rgba(31,74,26,.08)}
+.zb h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--gd);margin-bottom:5px}
+.zb p{font-size:13.5px;color:var(--tm);line-height:1.6}
+
+/* ═══ GALLERY ═══ */
 #lavori{background:var(--gp)}
-.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
-.gi{border-radius:var(--rs);overflow:hidden;aspect-ratio:4/3;background:var(--gmt)}
-.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block}
-.gi:hover img{transform:scale(1.07)}
-.gi.w{grid-column:span 2;aspect-ratio:21/9}
+.gg{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.grow{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.grow::-webkit-scrollbar{display:none}
+.grow.mz{overflow:hidden;cursor:grab}
+.grow.mz:active{cursor:grabbing}
+.gtrack{display:flex;gap:12px;width:max-content}
+.gi{position:relative;flex:0 0 auto;height:220px;aspect-ratio:4/3;border-radius:var(--rs);overflow:hidden;background:var(--gmt);box-shadow:0 4px 16px rgba(21,38,19,.08)}
+.gi picture{display:contents}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.gi:hover img{transform:scale(1.06)}
+.gi.w{aspect-ratio:16/8}
+@media(max-width:640px){.gi{height:150px}}
+
+/* ═══ RECENSIONI ═══ */
 #recensioni{background:var(--w)}
-.rt{text-align:center;margin-bottom:36px}
-.gb{display:inline-flex;align-items:center;gap:10px;background:var(--w);border:1.5px solid #e0e0e0;border-radius:50px;padding:10px 20px;font-size:14px;font-weight:500;color:#333;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-top:16px}
+.rt{text-align:center;margin-bottom:40px}
+.gb{display:inline-flex;align-items:center;gap:10px;background:var(--w);border:1.5px solid #e4e4e0;border-radius:50px;padding:11px 22px;font-size:14px;font-weight:600;color:#333;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-top:18px;transition:transform .3s var(--ease),box-shadow .3s}
+.gb:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .gg2{width:20px;height:20px;border-radius:50%;background:conic-gradient(#4285F4 0 25%,#EA4335 25% 50%,#FBBC04 50% 75%,#34A853 75%);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700}
-.rl{display:flex;flex-direction:column;gap:12px}
-.rc{background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:18px 20px}
-.rs{color:var(--gold);font-size:14px;margin-bottom:6px}
-.rn{font-weight:600;color:var(--gd);font-size:14px;margin-bottom:6px}
-.rx{font-size:13px;color:var(--tm);line-height:1.65;font-style:italic}
+.rl{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.rc{background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:22px 22px 18px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.rc:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--gl);background:var(--w)}
+.rs{color:var(--gold);font-size:14px;margin-bottom:8px;letter-spacing:3px}
+.rn{font-weight:700;color:var(--gd);font-size:14px;margin-bottom:7px}
+.rx{font-size:13.5px;color:var(--tm);line-height:1.7;font-style:italic}
+.gt-r .rc{width:min(320px,76vw);flex:0 0 auto}
+.gt-r .rx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.grow.mz{user-select:none;-webkit-user-select:none}
+
+/* ═══ RICONOSCIMENTI ═══ */
 #riconoscimenti{background:var(--gp)}
-.pr-card{background:var(--w);border:2px solid var(--gold);border-radius:var(--r);padding:28px 24px;margin-top:36px;box-shadow:var(--sh)}
+.pr-card{border:1.5px solid transparent;background:linear-gradient(var(--w),var(--w)) padding-box,linear-gradient(135deg,var(--gold2),var(--gold) 45%,#a8871f) border-box;border-radius:var(--r);padding:32px 28px;margin-top:40px;box-shadow:var(--sh)}
+.pr-seal{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#faf5e4,#f5ecd0);border:1px solid var(--gold2);border-radius:50px;padding:6px 14px;font-size:11px;font-weight:700;color:#8a6f16;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
 .pr-badge{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--gmt)}
-.pr-icon{font-size:38px;flex-shrink:0;width:60px;height:60px;background:var(--gp);border-radius:12px;display:flex;align-items:center;justify-content:center}
-.pr-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gd);line-height:1.3}
-.pr-assoc-meta{font-size:11px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
-.pr-body{font-size:15px;color:var(--tm);line-height:1.75;margin-bottom:20px}
-.pr-link{display:inline-flex;align-items:center;gap:6px;color:var(--gd);font-weight:600;font-size:14px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px;transition:color .2s}
-.pr-link:hover{color:var(--gl)}
-#blog{background:var(--gp)}
-.blog-grid-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-.blog-card-home{background:var(--w);border:1px solid var(--gmt);border-radius:var(--r);padding:22px 20px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:all .25s}
-.blog-card-home:hover{border-color:var(--gl);transform:translateY(-3px);box-shadow:var(--sh)}
-.bch-cat{font-size:10px;font-weight:700;color:var(--gl);text-transform:uppercase;letter-spacing:.1em}
-.bch-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gd);line-height:1.35;flex-grow:1}
-.bch-arrow{font-size:13px;color:var(--gl);font-weight:600;margin-top:6px}
-.blog-all{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--gd);color:var(--w);padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s}
-.blog-all:hover{background:var(--gm)}
-.pr-seal{display:inline-flex;align-items:center;gap:6px;background:var(--gp);border:1px solid var(--gmt);border-radius:50px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--gd);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.pr-icon{font-size:38px;flex-shrink:0;width:64px;height:64px;background:var(--gp);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--gmt)}
+.pr-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gd);line-height:1.3}
+.pr-assoc-meta{font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.pr-body{font-size:15px;color:var(--tm);line-height:1.8;margin-bottom:20px}
+.pr-link{display:inline-flex;align-items:center;gap:6px;color:var(--gd);font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px;transition:color .2s,border-color .2s}
+.pr-link:hover{color:var(--gm);border-color:var(--gl)}
+
+/* ═══ FAQ ═══ */
 #faq{background:var(--cream)}
-.fql{margin-top:36px;display:flex;flex-direction:column;gap:10px}
-.fq{background:var(--w);border:1px solid var(--gmt);border-radius:var(--r);overflow:hidden}
-.fq summary{padding:18px 20px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gd);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fql{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.fq{background:var(--w);border:1.5px solid var(--gmt);border-radius:var(--r);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.fq:hover{border-color:var(--gl)}
+.fq[open]{border-color:var(--gl);box-shadow:var(--sh)}
+.fq summary{padding:19px 22px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gd);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .2s}
+.fq summary:hover{color:var(--gm)}
 .fq summary::-webkit-details-marker{display:none}
-.fq summary::after{content:'＋';font-size:20px;font-weight:400;color:var(--gl);flex-shrink:0}
-.fq[open] summary::after{content:'－'}
-.fq .fa{padding:0 20px 20px;font-size:14px;color:var(--tm);line-height:1.75}
-#contatti{background:var(--gd);position:relative;overflow:hidden}
+.fq summary::after{content:'＋';font-size:20px;font-weight:400;color:var(--gl);flex-shrink:0;transition:transform .3s var(--ease)}
+.fq[open] summary::after{content:'－';color:var(--gl)}
+.fq .fa{padding:0 22px 20px;font-size:14.5px;color:var(--tm);line-height:1.8}
+.fq .fa a{color:var(--gm);font-weight:600}
+
+/* ═══ BLOG ═══ */
+#blog{background:var(--gp)}
+.blog-grid-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.blog-card-home{position:relative;background:var(--w);border:1px solid var(--gmt);border-radius:var(--r);padding:24px 20px;text-decoration:none;display:flex;flex-direction:column;gap:9px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;overflow:hidden}
+.blog-card-home::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gm),var(--gl));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.blog-card-home:hover{border-color:transparent;transform:translateY(-4px);box-shadow:var(--shl)}
+.blog-card-home:hover::before{transform:scaleX(1)}
+.bch-cat{font-size:10px;font-weight:700;color:var(--gl);text-transform:uppercase;letter-spacing:.12em}
+.bch-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gd);line-height:1.4;flex-grow:1}
+.bch-arrow{font-size:13px;color:var(--gl);font-weight:700;margin-top:6px;transition:transform .3s var(--ease)}
+.blog-card-home:hover .bch-arrow{transform:translateX(5px)}
+.blog-all{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:linear-gradient(135deg,var(--gm),var(--gd));color:var(--w);padding:14px 30px;border-radius:50px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(31,74,26,.28);transition:transform .3s var(--ease),box-shadow .3s}
+.blog-all:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(31,74,26,.38)}
+
+/* ═══ CONTATTI ═══ */
+#contatti{background:linear-gradient(170deg,#0f240d 0%,var(--gd) 55%,#2a5f21 100%);position:relative;overflow:hidden}
+#contatti::before{content:'';position:absolute;right:-120px;top:-100px;width:420px;height:420px;background:radial-gradient(circle,rgba(87,169,75,.25),transparent 65%);border-radius:50%;pointer-events:none}
+#contatti::after{content:'';position:absolute;left:-90px;bottom:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(157,233,125,.12),transparent 65%);border-radius:50%;pointer-events:none}
+#contatti .con{position:relative;z-index:1}
 #contatti .st{color:var(--w)}
-#contatti .ss{color:rgba(255,255,255,.7)}
-.cc{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:36px 24px;margin-top:36px;text-align:center}
-.cli{width:60px;height:60px;object-fit:contain;margin-bottom:8px}
-.cl{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--w);margin-bottom:4px}
+#contatti .ss{color:rgba(255,255,255,.75)}
+.cc{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:40px 26px;margin-top:40px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.cli{width:64px;height:64px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3))}
+.cl{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--w);margin-bottom:4px}
 .cl span{color:#9de97d}
-.ct{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:28px}
-.cbs{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.cb{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:var(--rs);border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--w);font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.04em}
-.cb.call{background:rgba(90,173,78,.25);border-color:rgba(90,173,78,.6)}
+.ct{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:30px;letter-spacing:.03em}
+.cbs{display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+.cb{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;border-radius:var(--rs);border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--w);font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.05em;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.cb:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.cb.call{background:rgba(87,169,75,.3);border-color:rgba(87,169,75,.65)}
+.cb.call:hover{background:rgba(87,169,75,.45);box-shadow:0 8px 24px rgba(87,169,75,.3)}
 .cb.wa2{background:#25d366;border-color:#25d366}
-.cd{border:none;border-top:1px solid rgba(255,255,255,.12);margin:20px 0}
+.cb.wa2:hover{background:#1fb356;box-shadow:0 8px 24px rgba(37,211,102,.4)}
+.cd{border:none;border-top:1px solid rgba(255,255,255,.14);margin:22px 0}
 .ci{display:flex;flex-direction:column;gap:10px}
-.ci a{color:rgba(255,255,255,.75);text-decoration:none;font-size:15px}
-.cso{margin-top:20px;display:flex;justify-content:center}
-.cso a{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;padding:10px 22px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:600}
-footer{background:var(--td);padding:24px;text-align:center}
-footer p{font-size:12px;color:rgba(255,255,255,.35);line-height:1.8}
-footer a{color:rgba(255,255,255,.35);text-decoration:none}
+.ci a{color:rgba(255,255,255,.8);text-decoration:none;font-size:15px;transition:color .2s}
+.ci a:hover{color:#9de97d}
+.cso{margin-top:22px;display:flex;justify-content:center}
+.cso a{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;padding:11px 24px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s}
+.cso a:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(220,39,67,.4)}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--ink);padding:28px 24px;text-align:center}
+footer p{font-size:12px;color:rgba(255,255,255,.4);line-height:1.9}
+footer a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--gl)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(min-width:720px){
+  .svg{grid-template-columns:1fr 1fr}
+  .zg{grid-template-columns:repeat(3,1fr)}
+  .zc{flex-direction:column;text-align:center;align-items:center;gap:14px;padding:30px 20px}
+  .cbs{flex-direction:row;justify-content:center}
+  .cb{flex:1;max-width:240px}
+}
+@media(min-width:900px){
+  .sb{display:none}
+  body{padding-bottom:0}
+  .con{max-width:880px}
+  section{padding:104px 24px}
+}
 @media(max-width:700px){.blog-grid-home{grid-template-columns:1fr 1fr}}
-@media(max-width:400px){nav{padding:0 12px}.nl-t{display:none}section{padding:60px 16px}.blog-grid-home{grid-template-columns:1fr}}
+@media(max-width:420px){nav{padding:0 12px}.nl-t{display:none}section{padding:64px 16px}.blog-grid-home{grid-template-columns:1fr}.stg>div+div{border-left:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* ═══ NUOVI ELEMENTI ═══ */
+.htag{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,3.6vw,21px);color:#cdeed6;margin-bottom:18px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.hgr{display:inline-flex;align-items:center;gap:9px;margin-top:24px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:50px;padding:9px 20px;font-size:13px;color:#fff;text-decoration:none;font-weight:600;transition:background .3s,transform .3s}
+.hgr:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.hgr .hst{color:var(--gold2);letter-spacing:2px;font-size:13px}
+.hc>*:nth-child(7){animation-delay:.62s}
+.hc>*:nth-child(8){animation-delay:.72s}
+.si svg,.zi svg{width:27px;height:27px;color:var(--gm)}
+.si .gac,.zi .gac{stroke:var(--gl)}
+.si .gac2{fill:var(--gl);stroke:none}
+/* separatore siepe */
+.hsep{position:relative;height:26px;background:var(--w);margin-top:-1px}
+.hsep svg{display:block;width:100%;height:26px}
+.hsep .scb{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);width:46px;height:46px;border-radius:50%;background:var(--w);box-shadow:0 4px 16px rgba(21,38,19,.14),inset 0 0 0 1.5px var(--gmt);display:flex;align-items:center;justify-content:center;color:var(--gm)}
+.hsep .scb svg{width:20px;height:20px}
+/* come lavoriamo */
+#metodo{background:var(--w)}
+.steps{display:grid;grid-template-columns:1fr;margin-top:46px}
+.step{position:relative;padding:0 0 36px 68px}
+.step::before{content:'';position:absolute;left:24px;top:54px;bottom:8px;width:2px;background:linear-gradient(var(--gmt),var(--gp))}
+.step:last-child{padding-bottom:0}
+.step:last-child::before{display:none}
+.stnum{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,var(--w),var(--gp));box-shadow:inset 0 0 0 1.5px var(--gmt),0 4px 14px rgba(31,74,26,.12);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--gm)}
+.step h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--gd);margin-bottom:7px;padding-top:6px}
+.step p{font-size:14.5px;color:var(--tm);line-height:1.7;max-width:520px}
+@media(min-width:760px){
+.steps{grid-template-columns:repeat(4,1fr);gap:22px}
+.step{padding:66px 0 0}
+.step,.step p{text-align:center}
+.step p{max-width:none}
+.step::before{left:calc(50% + 36px);right:calc(-50% + 36px);top:24px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,var(--gmt),var(--gp))}
+.stnum{left:50%;margin-left:-24px}
+}
+/* whatsapp flottante desktop */
+.wa-float{position:fixed;right:26px;bottom:26px;z-index:300;width:60px;height:60px;border-radius:50%;background:#25d366;display:none;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .3s var(--ease),box-shadow .3s}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 14px 40px rgba(37,211,102,.55)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.55);animation:waPulse 2.6s ease-out infinite}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@media(min-width:900px){.wa-float{display:flex}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:400;background:rgba(10,20,8,.94);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.lb-x,.lb-p,.lb-n{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:background .2s;z-index:1}
+.lb-x:hover,.lb-p:hover,.lb-n:hover{background:rgba(255,255,255,.22)}
+.lb-x{top:18px;right:18px}
+.lb-p{left:12px;top:50%;transform:translateY(-50%)}
+.lb-n{right:12px;top:50%;transform:translateY(-50%)}
+.lb-c{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.1em}
+.gi{cursor:pointer}
+
+/* ═══ EFFETTI PREMIUM ═══ */
+.spb{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gm),var(--gl));z-index:500;width:0%;pointer-events:none}
+nav{transition:box-shadow .3s,height .3s}
+nav.ns{height:58px}
+.hvine{display:block;margin:0 auto 16px;width:190px;height:22px}
+.hvine .vp{stroke-dasharray:280;stroke-dashoffset:280;animation:vdraw 1.5s .9s var(--ease) forwards}
+.hvine .vl{opacity:0;animation:vpop .5s forwards}
+.vl1{animation-delay:1.7s}.vl2{animation-delay:2s}
+@keyframes vdraw{to{stroke-dashoffset:0}}
+@keyframes vpop{to{opacity:.9}}
+.hc>*:nth-child(9){animation-delay:.8s}
+.hleaf{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hhedge{position:absolute;left:0;right:0;bottom:-1px;z-index:2;pointer-events:none}
+.hhedge svg{display:block;width:100%;height:30px}
+.hscr{bottom:46px;z-index:3}
+/* nastro servizi */
+.mq{background:var(--ink);transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:5;margin:-15px 0;box-shadow:0 12px 32px rgba(13,31,11,.28)}
+.mq-t{overflow:hidden;padding:15px 0}
+.mq-in{display:inline-flex;white-space:nowrap;animation:mqs 30s linear infinite;will-change:transform}
+.mq-h{display:inline-flex;align-items:center;gap:44px;padding-right:44px}
+.mq-h span{font-family:'Playfair Display',serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#b9edaa}
+.mq-h em{color:var(--gl);font-style:normal;font-size:11px}
+@keyframes mqs{to{transform:translateX(-50%)}}
+.mq:hover .mq-in{animation-play-state:paused}
+/* titoli parola per parola */
+.js .st .wm{display:inline-block;overflow:hidden;vertical-align:bottom}
+.js .st .wi{display:inline-block;transform:translateY(112%);transition:transform .85s var(--ease)}
+.js .st.ttl-in .wi{transform:translateY(0)}
+/* riflesso sui bottoni */
+.hcta,.blog-all{position:relative;overflow:hidden}
+.hcta::after,.blog-all::after{content:'';position:absolute;top:0;left:-90%;width:55%;height:100%;transform:skewX(-20deg);transition:left .8s var(--ease);pointer-events:none}
+.hcta::after{background:linear-gradient(105deg,transparent,rgba(87,169,75,.22),transparent)}
+.blog-all::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent)}
+.hcta:hover::after,.blog-all:hover::after{left:140%}
+/* FAQ fluida */
+.fq .fa{overflow:hidden;transition:max-height .45s var(--ease)}
+/* cursore personalizzato */
+.cc,.cc a,.cc button,.cc summary,.cc .gi{cursor:none}
+.curd{position:fixed;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--gl);z-index:600;pointer-events:none}
+.curr{position:fixed;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(87,169,75,.6);z-index:600;pointer-events:none;transition:width .25s,height .25s,left .25s,top .25s,border-color .25s}
+.curr.big{width:54px;height:54px;left:-27px;top:-27px;border-color:var(--gd)}
+
+/* comuni serviti */
+.ztown{margin-top:26px;text-align:center;font-size:13px;color:var(--tl);line-height:1.9;max-width:640px;margin-left:auto;margin-right:auto}
+/* calendario stagionale */
+#stagioni{background:var(--w)}
+.seas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:40px 0 20px}
+.seas-t{padding:10px 24px;border-radius:50px;border:1.5px solid var(--gmt);background:var(--w);color:var(--tm);font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;font-family:inherit}
+.seas-t.on{background:var(--gd);border-color:var(--gd);color:#fff;box-shadow:0 6px 18px rgba(31,74,26,.25)}
+.seas-t:hover:not(.on){border-color:var(--gl);color:var(--gd)}
+.seas-p{background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:28px 26px;max-width:640px;margin:0 auto 14px}
+.js .seas-p{display:none}
+.js .seas-p.on{display:block;animation:fadeUp .5s var(--ease)}
+.seas-p ul{margin:0 0 18px 18px}
+.seas-p li{font-size:14.5px;color:var(--tm);line-height:1.75;margin-bottom:9px}
+.seas-p li strong{color:var(--gd)}
+.seas-p a{color:var(--gm);font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--gmt);transition:border-color .2s}
+.seas-p a:hover{border-color:var(--gl)}
+/* link guida nelle card servizi */
+.sc-link{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:var(--gm);text-decoration:none;border-bottom:1.5px solid var(--gmt);transition:all .2s}
+.sc-link:hover{border-color:var(--gl);color:var(--gd)}
 </style>
 </head>
 <body>
@@ -352,10 +571,14 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
     </div>
     <div class="hbadge">🌱 Giardiniere Professionista</div>
     <h1 class="ht">Il Barbiere<span class="ac">dei Prati</span></h1>
+    <p class="htag">Precisione da barbiere, passione da giardiniere.</p>
+    <svg class="hvine" viewBox="0 0 240 26" aria-hidden="true" fill="none"><path class="vp" d="M6 20C48 6 92 6 120 13c28 7 72 7 114-7" stroke="#9de97d" stroke-width="1.6" stroke-linecap="round"/><path class="vl vl1" d="M60 11c3-5 8-7 13-6-1 5-5 8-13 6z" fill="#9de97d"/><path class="vl vl2" d="M150 16c3-5 8-7 13-6-1 5-5 8-13 6z" fill="#7fd66f"/></svg>
     <p class="hs">Il nostro scopo è trasformare gli spazi verdi in luoghi armoniosi per migliorare la qualità di vita dei nostri clienti, con passione e professionalità.</p>
     <div class="hz">📍 Brescia · Bergamo · Piacenza</div>
     <a href="https://wa.me/393894565072" target="_blank" rel="noopener" class="hcta">💬 Richiedi un Preventivo</a>
+    <div><a href="https://www.google.com/maps/search/Il+Barbiere+dei+Prati+Brescia" target="_blank" rel="noopener" class="hgr"><span class="hst" aria-hidden="true">★★★★★</span> 4,9 su Google · 40 recensioni</a></div>
   </div>
+  <div class="hhedge" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30 H1200 V28 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 a30 24 0 0 0 -60 0 Z" fill="#122b10"/></svg></div>
   <div class="hscr" aria-hidden="true"><div class="hscrl"></div>scopri</div>
 </section>
 
@@ -367,6 +590,8 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
   </div>
 </div>
 
+<div class="mq" aria-hidden="true"><div class="mq-t"><div class="mq-in"><div class="mq-h"><span>Impianti d'Irrigazione</span><em>✦</em><span>Prato a Rotoli</span><em>✦</em><span>Potatura Siepi</span><em>✦</em><span>Sistemi Antizanzare</span><em>✦</em><span>Progettazione Giardini</span><em>✦</em><span>Trattamenti Fitosanitari</span><em>✦</em></div><div class="mq-h"><span>Impianti d'Irrigazione</span><em>✦</em><span>Prato a Rotoli</span><em>✦</em><span>Potatura Siepi</span><em>✦</em><span>Sistemi Antizanzare</span><em>✦</em><span>Progettazione Giardini</span><em>✦</em><span>Trattamenti Fitosanitari</span><em>✦</em></div></div></div></div>
+
 <section id="servizi">
   <div class="con">
     <div class="tc">
@@ -375,12 +600,12 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
       <p class="ss">Offriamo soluzioni complete per la cura e la manutenzione del tuo giardino a Brescia, Bergamo e Piacenza, utilizzando le migliori tecnologie e prodotti di alta qualità.</p>
     </div>
     <div class="svg">
-      <div class="sc"><div class="si" aria-hidden="true">💧</div><div class="sb2"><h3>Impianti Irrigazione</h3><p>Sistemi di irrigazione automatizzati per un prato sempre verde e rigoglioso, progettati su misura per ogni spazio nelle province di Brescia, Bergamo e Piacenza.</p></div></div>
-      <div class="sc"><div class="si" aria-hidden="true">🦟</div><div class="sb2"><h3>Impianti Antizanzara</h3><p>Soluzione automatizzata efficace per goderti il giardino libero da insetti, non dannosa per te, per i tuoi bambini e per il tuo animale domestico.</p></div></div>
-      <div class="sc"><div class="si" aria-hidden="true">🌺</div><div class="sb2"><h3>Progettazione Giardini</h3><p>Design personalizzato di giardini e aiuole, dalla progettazione al mantenimento, per avere angoli di paradiso sempre in ordine.</p></div></div>
-      <div class="sc"><div class="si" aria-hidden="true">🌱</div><div class="sb2"><h3>Posa Prato a Rotoli</h3><p>Installazione professionale di prato pronto per un risultato immediato e duraturo, con le specie più adatte al tuo terreno e al clima locale.</p></div></div>
-      <div class="sc"><div class="si" aria-hidden="true">✂️</div><div class="sb2"><h3>Potatura Siepi</h3><p>Taglio e modellatura professionale per siepi sempre perfette, che valorizzano ogni confine del tuo spazio verde.</p></div></div>
-      <div class="sc"><div class="si" aria-hidden="true">🍃</div><div class="sb2"><h3>Trattamenti Fitosanitari</h3><p>Cure specializzate per la salute e la bellezza delle tue piante, con prodotti selezionati e metodi rispettosi dell'ambiente.</p></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c2.6 3.5 4 5.6 4 7.7a4 4 0 1 1-8 0c0-2.1 1.4-4.2 4-7.7z"/><path class="gac" d="M4.5 8.5C5.3 7.2 6.2 6.4 7.3 6"/><path class="gac" d="M19.5 8.5c-.8-1.3-1.7-2.1-2.8-2.5"/></svg></div><div class="sb2"><h3>Impianti Irrigazione</h3><p>Sistemi di irrigazione automatizzati per un prato sempre verde e rigoglioso, progettati su misura per ogni spazio nelle province di Brescia, Bergamo e Piacenza.</p><a class="sc-link" href="blog/impianto-irrigazione-automatico-giardino.html">Guida ai costi →</a></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l6.8 2.8v4.6c0 4.3-2.9 7.2-6.8 8.7-3.9-1.5-6.8-4.4-6.8-8.7V6z"/><path class="gac" d="M9.4 9.2l5.2 5.2M14.6 9.2l-5.2 5.2"/></svg></div><div class="sb2"><h3>Impianti Antizanzara</h3><p>Soluzione automatizzata efficace per goderti il giardino libero da insetti, non dannosa per te, per i tuoi bambini e per il tuo animale domestico.</p><a class="sc-link" href="blog/sistema-antizanzare-giardino.html">Come funziona e costi →</a></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 15.5v-2"/><path d="M12 13.5c0-2.4 1.5-3.8 3.9-3.8 0 2.4-1.5 3.8-3.9 3.8z"/><path class="gac" d="M12 13.5c0-2.4-1.5-3.8-3.9-3.8 0 2.4 1.5 3.8 3.9 3.8z"/></svg></div><div class="sb2"><h3>Progettazione Giardini</h3><p>Design personalizzato di giardini e aiuole, dalla progettazione al mantenimento, per avere angoli di paradiso sempre in ordine.</p></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.8" cy="10.2" r="3.4"/><circle class="gac2" cx="16.8" cy="10.2" r="0.9"/><path d="M3.5 13.6h9.9"/><path d="M5.8 13.6v-2.9M8.4 13.6V9.9M11 13.6v-2.5"/></svg></div><div class="sb2"><h3>Posa Prato a Rotoli</h3><p>Installazione professionale di prato pronto per un risultato immediato e duraturo, con le specie più adatte al tuo terreno e al clima locale.</p><a class="sc-link" href="blog/prato-a-rotoli-prezzi-posa.html">Prezzi e posa →</a></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 4.5l8.6 10.6M17.8 4.5L9.2 15.1"/><circle cx="7.4" cy="17.3" r="2.3"/><circle cx="16.6" cy="17.3" r="2.3"/><circle class="gac2" cx="12" cy="11.6" r="1.1"/></svg></div><div class="sb2"><h3>Potatura Siepi</h3><p>Taglio e modellatura professionale per siepi sempre perfette, che valorizzano ogni confine del tuo spazio verde.</p><a class="sc-link" href="blog/potatura-siepi-calendario-tecniche.html">Quando potare →</a></div></div>
+      <div class="sc"><div class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5C4.5 11.5 11 5.5 19.5 5.5c0 8-6.5 14-15 14z"/><path d="M7.5 16.5c2-3.5 5-6.5 8.5-8.5"/><path class="gac2" d="M18.8 1.9l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></div><div class="sb2"><h3>Trattamenti Fitosanitari</h3><p>Cure specializzate per la salute e la bellezza delle tue piante, con prodotti selezionati e metodi rispettosi dell'ambiente.</p></div></div>
     </div>
     <div class="mc">
       <h3>Richiedi un sopralluogo gratuito</h3>
@@ -410,6 +635,24 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
   </div>
 </section>
 
+<div class="hsep" aria-hidden="true"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 0 H1200 V2 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 Z" fill="#eef5ec"/></svg><div class="scb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5l8 9.8M17.5 5l-8 9.8"/><circle cx="7.7" cy="16.8" r="2.1"/><circle cx="16.3" cy="16.8" r="2.1"/></svg></div></div>
+
+<section id="metodo">
+  <div class="con">
+    <div class="tc">
+      <div class="sl">Come lavoriamo</div>
+      <h2 class="st">Dal Sopralluogo al Giardino Perfetto</h2>
+      <p class="ss">Un percorso semplice e trasparente, seguito sempre dalla stessa persona: Sandro.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="stnum">1</div><h3>Sopralluogo gratuito</h3><p>Veniamo da te, osserviamo lo spazio e ascoltiamo le tue esigenze. Gratis e senza impegno.</p></div>
+      <div class="step"><div class="stnum">2</div><h3>Preventivo chiaro</h3><p>Ti proponiamo la soluzione migliore, con costi trasparenti e tempi certi. Nessuna sorpresa.</p></div>
+      <div class="step"><div class="stnum">3</div><h3>Intervento a regola d'arte</h3><p>Realizziamo il lavoro con precisione da barbiere, lasciando il giardino pulito e in ordine.</p></div>
+      <div class="step"><div class="stnum">4</div><h3>Cura nel tempo</h3><p>Se vuoi, seguiamo il tuo verde tutto l'anno: manutenzione programmata e consigli di stagione.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="zone">
   <div class="con">
     <div class="tc">
@@ -418,10 +661,11 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
       <p class="ss">Operiamo nelle province di Brescia, Bergamo e Piacenza con interventi puntuali e professionali per privati, condomini e aziende.</p>
     </div>
     <div class="zg">
-      <div class="zc"><div class="zi" aria-hidden="true">📍</div><div class="zb"><h3>Provincia di Brescia</h3><p>Giardiniere professionista a Brescia e dintorni — ville, giardini privati, condomini e spazi aziendali.</p></div></div>
-      <div class="zc"><div class="zi" aria-hidden="true">📍</div><div class="zb"><h3>Provincia di Bergamo</h3><p>Manutenzione e progettazione giardini a Bergamo — dalla posa del prato agli impianti di irrigazione automatizzati.</p></div></div>
-      <div class="zc"><div class="zi" aria-hidden="true">📍</div><div class="zb"><h3>Provincia di Piacenza</h3><p>Servizi completi di giardinaggio a Piacenza — potatura, trattamenti fitosanitari, antizanzara e molto altro.</p></div></div>
+      <div class="zc"><div class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5.5 15.8 5.5 10.7a6.5 6.5 0 1 1 13 0c0 5.1-6.5 10.8-6.5 10.8z"/><path class="gac" d="M12 8.1c2 0 3.1 1.1 3.1 3.1-2 0-3.1-1.1-3.1-3.1z"/></svg></div><div class="zb"><h3>Provincia di Brescia</h3><p>Giardiniere professionista a Brescia e dintorni — ville, giardini privati, condomini e spazi aziendali.</p></div></div>
+      <div class="zc"><div class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5.5 15.8 5.5 10.7a6.5 6.5 0 1 1 13 0c0 5.1-6.5 10.8-6.5 10.8z"/><path class="gac" d="M12 8.1c2 0 3.1 1.1 3.1 3.1-2 0-3.1-1.1-3.1-3.1z"/></svg></div><div class="zb"><h3>Provincia di Bergamo</h3><p>Manutenzione e progettazione giardini a Bergamo — dalla posa del prato agli impianti di irrigazione automatizzati.</p></div></div>
+      <div class="zc"><div class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5.5 15.8 5.5 10.7a6.5 6.5 0 1 1 13 0c0 5.1-6.5 10.8-6.5 10.8z"/><path class="gac" d="M12 8.1c2 0 3.1 1.1 3.1 3.1-2 0-3.1-1.1-3.1-3.1z"/></svg></div><div class="zb"><h3>Provincia di Piacenza</h3><p>Servizi completi di giardinaggio a Piacenza — potatura, trattamenti fitosanitari, antizanzara e molto altro.</p></div></div>
     </div>
+    <p class="ztown">Operiamo tra gli altri a Brescia, Lumezzane, Gussago, Concesio, Villa Carcina, Sarezzo, Gardone Val Trompia, Rezzato, Botticino, Iseo, Salò, Desenzano del Garda, Bergamo, Seriate, Dalmine, Piacenza e in tutti i comuni delle tre province.</p>
   </div>
 </section>
 
@@ -433,24 +677,28 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
       <p class="ss">Progetti reali realizzati con passione nelle province di Brescia, Bergamo e Piacenza.</p>
     </div>
     <div class="gg">
-      <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-wide-1-400.webp 400w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-wide-1.jpg" width="780" height="333" alt="Progettazione giardino con rose e arbusti ornamentali a Brescia"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-2-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-2.jpg" loading="lazy" width="380" height="285" alt="Giardino terrazzato con fiori colorati"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-3-400.webp 400w,images/gallery-3-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-3.jpg" loading="lazy" width="380" height="285" alt="Prato curato con piscina e siepi tonde"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-4-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-4.jpg" loading="lazy" width="380" height="285" alt="Giardino con piscina e siepi potate professionalmente"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-5-400.webp 400w,images/gallery-5-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-5.jpg" loading="lazy" width="380" height="285" alt="Prato rigoglioso con giardino panoramico"/></picture></div>
-      <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-wide-2-400.webp 400w,images/gallery-wide-2-760.webp 760w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-wide-2.jpg" loading="lazy" width="780" height="333" alt="Prato a rotoli con siepi curate a Bergamo"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-6-400.webp 400w,images/gallery-6-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-6.jpg" loading="lazy" width="380" height="285" alt="Potatura scultorea con piscina"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-7-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-7.jpg" loading="lazy" width="380" height="285" alt="Manutenzione prato con siepe sferica"/></picture></div>
-      <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-ig-1-400.webp 400w,images/gallery-ig-1-760.webp 760w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-ig-1.jpg" loading="lazy" width="780" height="333" alt="Creazione angolo verde con piante ornamentali a Brescia"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-2-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-2.jpg" loading="lazy" width="380" height="285" alt="Posa prato festuca — risultato finale curato"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-3-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-3.jpg" loading="lazy" width="380" height="285" alt="Lavori di giardinaggio professionale in provincia di Brescia"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-4-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-4.jpg" loading="lazy" width="380" height="285" alt="Cura di albero da frutto con potatura professionale"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-5-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-5.jpg" loading="lazy" width="380" height="285" alt="Giardino privato completato — lavori Il Barbiere dei Prati"/></picture></div>
-      <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-6-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-6.jpg" loading="lazy" width="380" height="285" alt="Spazio verde rigoglioso dopo intervento di giardinaggio"/></picture></div>
-      <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-ig-7-400.webp 400w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-ig-7.jpg" loading="lazy" width="780" height="333" alt="Angolo verde con conifere e siepi potate a Brescia"/></picture></div>
+      <div class="grow" data-dir="1"><div class="gtrack">
+        <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-wide-1-400.webp 400w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-wide-1.jpg" width="780" height="333" alt="Progettazione giardino con rose e arbusti ornamentali a Brescia"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-2-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-2.jpg" loading="lazy" width="380" height="285" alt="Giardino terrazzato con fiori colorati"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-3-400.webp 400w,images/gallery-3-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-3.jpg" loading="lazy" width="380" height="285" alt="Prato curato con piscina e siepi tonde"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-4-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-4.jpg" loading="lazy" width="380" height="285" alt="Giardino con piscina e siepi potate professionalmente"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-5-400.webp 400w,images/gallery-5-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-5.jpg" loading="lazy" width="380" height="285" alt="Prato rigoglioso con giardino panoramico"/></picture></div>
+        <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-wide-2-400.webp 400w,images/gallery-wide-2-760.webp 760w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-wide-2.jpg" loading="lazy" width="780" height="333" alt="Prato a rotoli con siepi curate a Bergamo"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-6-400.webp 400w,images/gallery-6-760.webp 760w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-6.jpg" loading="lazy" width="380" height="285" alt="Potatura scultorea con piscina"/></picture></div>
+      </div></div>
+      <div class="grow" data-dir="-1"><div class="gtrack">
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-7-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-7.jpg" loading="lazy" width="380" height="285" alt="Manutenzione prato con siepe sferica"/></picture></div>
+        <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-ig-1-400.webp 400w,images/gallery-ig-1-760.webp 760w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-ig-1.jpg" loading="lazy" width="780" height="333" alt="Creazione angolo verde con piante ornamentali a Brescia"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-2-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-2.jpg" loading="lazy" width="380" height="285" alt="Posa prato festuca — risultato finale curato"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-4-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-4.jpg" loading="lazy" width="380" height="285" alt="Cura di albero da frutto con potatura professionale"/></picture></div>
+        <div class="gi"><picture><source type="image/webp" srcset="images/gallery-ig-6-400.webp 400w" sizes="(max-width:640px) 100vw,380px"><img src="images/gallery-ig-6.jpg" loading="lazy" width="380" height="285" alt="Spazio verde rigoglioso dopo intervento di giardinaggio"/></picture></div>
+        <div class="gi w"><picture><source type="image/webp" srcset="images/gallery-ig-7-400.webp 400w" sizes="(max-width:640px) 100vw,780px"><img src="images/gallery-ig-7.jpg" loading="lazy" width="780" height="333" alt="Angolo verde con conifere e siepi potate a Brescia"/></picture></div>
+      </div></div>
     </div>
   </div>
 </section>
+
+<div class="hsep" aria-hidden="true"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 0 H1200 V2 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 a30 22 0 0 1 -60 0 Z" fill="#eef5ec"/></svg><div class="scb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5l8 9.8M17.5 5l-8 9.8"/><circle cx="7.7" cy="16.8" r="2.1"/><circle cx="16.3" cy="16.8" r="2.1"/></svg></div></div>
 
 <section id="recensioni">
   <div class="con">
@@ -461,22 +709,25 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
       <a href="https://www.google.com/maps/search/Il+Barbiere+dei+Prati+Brescia" target="_blank" rel="noopener" class="gb"><div class="gg2" aria-hidden="true">G</div>Vedi tutte le Recensioni Google</a>
     </div>
     <div class="rl">
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Andrea Cavagna</div><p class="rx">"Un professionista serio e preparato sulla manutenzione di tutte le tipologie di verde. Ha posato con competenza e attenzione ai dettagli anche l'impianto di irrigazione automatico per l'orto e il giardino."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Fabio Salvinelli</div><p class="rx">"Si vede che ha passione per il lavoro che svolge. È disponibile ed efficiente, con quel pizzico di simpatia che non guasta mai. Grazie Sandro!"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Luisa</div><p class="rx">"Giardiniere competente e professionale. Non avendo più tempo per sistemare il mio giardino, ho delegato tutto a lui e sono molto soddisfatta. Ha avuto ottime idee per la disposizione di piantine e fiori."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Isaura</div><p class="rx">"Avevo bisogno di tagliare il prato e cercavo un giardiniere. Finalmente il mio prato è tornato come una volta. Ottimo lavoro!"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Antonella Z.</div><p class="rx">"Oltre alla grande professionalità e cortesia, vengono suggerite le soluzioni migliori, anche tenendo conto dell'estetica degli spazi verdi che vengono riorganizzati al meglio."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Mc Cucchi</div><p class="rx">"Affidabile, competente, puntuale e onesto. Mi ha tagliato un albero, tronchi, e cimato una siepe alta di oleandri, senza scomporsi. Consigliato!"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Martina Chiodaroli</div><p class="rx">"Professionalità, precisione, rapidità e ottimo prezzo. Lo consiglio."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Jessica Mamone</div><p class="rx">"Persona affidabile e competente, al passo con le nuove tecniche. Super consigliato!"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Federico Danesi</div><p class="rx">"Competenza, passione e onestà. Non si può pretendere di meglio."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Lorenzo Rivolta</div><p class="rx">"Gran professionalità, ottima la potatura del faggio, ordinato sul lavoro."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Andrea</div><p class="rx">"Puntuale, preciso, pignolo e di parola. Lo consiglio vivamente!"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Leonardo</div><p class="rx">"Ragazzo in gamba, disponibile e competente! Ottimo giardiniere."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Marco Pezzaioli</div><p class="rx">"Ragazzo affidabile e competente."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Daniel T.</div><p class="rx">"Molto bravo e professionale!!! Top"</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Fulvia Scalvini</div><p class="rx">"Veloce e preciso."</p></div>
-      <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Tiziano Fossati</div><p class="rx">"Persona competente, grazie."</p></div>
+      <div class="grow" data-dir="1" data-speed=".3"><div class="gtrack gt-r">
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Andrea Cavagna</div><p class="rx">"Un professionista serio e preparato sulla manutenzione di tutte le tipologie di verde. Ha posato con competenza e attenzione ai dettagli anche l'impianto di irrigazione automatico per l'orto e il giardino."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Fabio Salvinelli</div><p class="rx">"Si vede che ha passione per il lavoro che svolge. È disponibile ed efficiente, con quel pizzico di simpatia che non guasta mai. Grazie Sandro!"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Luisa</div><p class="rx">"Giardiniere competente e professionale. Non avendo più tempo per sistemare il mio giardino, ho delegato tutto a lui e sono molto soddisfatta. Ha avuto ottime idee per la disposizione di piantine e fiori."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Isaura</div><p class="rx">"Avevo bisogno di tagliare il prato e cercavo un giardiniere. Finalmente il mio prato è tornato come una volta. Ottimo lavoro!"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Antonella Z.</div><p class="rx">"Oltre alla grande professionalità e cortesia, vengono suggerite le soluzioni migliori, anche tenendo conto dell'estetica degli spazi verdi che vengono riorganizzati al meglio."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Mc Cucchi</div><p class="rx">"Affidabile, competente, puntuale e onesto. Mi ha tagliato un albero, tronchi, e cimato una siepe alta di oleandri, senza scomporsi. Consigliato!"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Jessica Mamone</div><p class="rx">"Persona affidabile e competente, al passo con le nuove tecniche. Super consigliato!"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Federico Danesi</div><p class="rx">"Competenza, passione e onestà. Non si può pretendere di meglio."</p></div>
+      </div></div>
+      <div class="grow" data-dir="-1" data-speed=".3"><div class="gtrack gt-r">
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Lorenzo Rivolta</div><p class="rx">"Gran professionalità, ottima la potatura del faggio, ordinato sul lavoro."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Andrea</div><p class="rx">"Puntuale, preciso, pignolo e di parola. Lo consiglio vivamente!"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Leonardo</div><p class="rx">"Ragazzo in gamba, disponibile e competente! Ottimo giardiniere."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Marco Pezzaioli</div><p class="rx">"Ragazzo affidabile e competente."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Daniel T.</div><p class="rx">"Molto bravo e professionale!!! Top"</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Fulvia Scalvini</div><p class="rx">"Veloce e preciso."</p></div>
+        <div class="rc"><div class="rs" aria-label="5 stelle su 5">★★★★★</div><div class="rn">Tiziano Fossati</div><p class="rx">"Persona competente, grazie."</p></div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -499,6 +750,58 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
       </div>
       <p class="pr-body">Il Barbiere dei Prati di Sandro Tosoni è iscritto all'<strong>Associazione Florovivaisti Bresciani</strong>, l'organizzazione di riferimento del settore verde professionale in provincia di Brescia. L'iscrizione certifica che l'azienda opera con standard professionali verificati nell'ambito della costruzione e manutenzione di giardini, realizzazione di impianti di irrigazione e arboricoltura.</p>
       <a href="https://www.florovivaistibs.it/associato_197_il-barbiere-dei-prati-di-tosoni-sandro" target="_blank" rel="noopener" class="pr-link">Verifica la nostra iscrizione sul sito dell'Associazione →</a>
+    </div>
+  </div>
+</section>
+
+<section id="stagioni">
+  <div class="con">
+    <div class="tc">
+      <div class="sl">Il calendario del giardiniere</div>
+      <h2 class="st">Cosa Fare in Giardino, Stagione per Stagione</h2>
+      <p class="ss">I lavori giusti al momento giusto — consigli dal campo, pensati per il clima di Brescia, Bergamo e Piacenza.</p>
+    </div>
+    <div class="seas" role="tablist" aria-label="Stagioni">
+      <button class="seas-t" data-s="pri" role="tab">Primavera</button>
+      <button class="seas-t" data-s="est" role="tab">Estate</button>
+      <button class="seas-t" data-s="aut" role="tab">Autunno</button>
+      <button class="seas-t" data-s="inv" role="tab">Inverno</button>
+    </div>
+    <div class="seas-p" data-s="pri" role="tabpanel">
+      <ul>
+        <li><strong>Prima rasatura</strong> quando il prato riparte, con lama alta per non stressarlo.</li>
+        <li><strong>Concimazione di ripresa</strong> e risemina delle zone diradate dall'inverno.</li>
+        <li><strong>Potatura delle siepi sempreverdi</strong> a fine inverno, prima della nidificazione.</li>
+        <li><strong>Riattivazione dell'impianto d'irrigazione</strong>: controllo di filtri, gocciolatori e programmazione.</li>
+      </ul>
+      <a href="blog/potatura-siepi-calendario-tecniche.html">Il calendario completo delle potature →</a>
+    </div>
+    <div class="seas-p" data-s="est" role="tabpanel">
+      <ul>
+        <li><strong>Taglio più alto</strong> (5–6 cm): un prato più lungo ombreggia le radici e resiste al caldo.</li>
+        <li><strong>Irrigazione profonda all'alba</strong>, 2–3 volte a settimana: meglio di poca acqua ogni giorno.</li>
+        <li><strong>Niente concimi azotati</strong> nelle settimane più calde: brucerebbero il manto.</li>
+        <li><strong>Difesa dalle zanzare</strong> per vivere il giardino nelle sere d'estate.</li>
+      </ul>
+      <a href="blog/manutenzione-prato-estate.html">La guida completa all'estate, mese per mese →</a>
+    </div>
+    <div class="seas-p" data-s="aut" role="tabpanel">
+      <ul>
+        <li><strong>Il periodo d'oro per il prato nuovo</strong>: posa del prato a rotoli e risemine attecchiscono al meglio.</li>
+        <li><strong>Concime autunnale</strong> ricco di potassio per preparare il manto all'inverno.</li>
+        <li><strong>Raccolta delle foglie</strong> regolare: lasciarle soffoca il prato.</li>
+        <li><strong>Potatura delle caducifoglie</strong> a fine stagione, a riposo vegetativo iniziato.</li>
+      </ul>
+      <a href="blog/prato-a-rotoli-prezzi-posa.html">Prato a rotoli: prezzi e posa →</a>
+    </div>
+    <div class="seas-p" data-s="inv" role="tabpanel">
+      <ul>
+        <li><strong>Il momento di progettare</strong>: sopralluoghi e preventivi per il giardino della prossima stagione.</li>
+        <li><strong>Potature di struttura</strong> di alberi e arbusti a riposo vegetativo.</li>
+        <li><strong>Impianto d'irrigazione in sicurezza</strong>: svuotamento e protezione dal gelo.</li>
+        <li><strong>Manutenzione attrezzature</strong> e cura delle piante in vaso al riparo.</li>
+      </ul>
+      <a href="blog/impianto-irrigazione-automatico-giardino.html">Progettare l'impianto d'irrigazione: la guida →</a>
     </div>
   </div>
 </section>
@@ -620,5 +923,230 @@ footer a{color:rgba(255,255,255,.35);text-decoration:none}
   <p>© 2026 Il Barbiere dei Prati – Giardiniere Professionista<br>Brescia · Bergamo · Piacenza<br><a href="mailto:ilbarbieredeiprati@gmail.com">ilbarbieredeiprati@gmail.com</a></p>
 </footer>
 
+
+<a href="https://wa.me/393894565072" target="_blank" rel="noopener" class="wa-float" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var nav=document.querySelector('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('ns',scrollY>10)},{passive:true});
+  var els=document.querySelectorAll('.con>.tc,.sc,.zc,.blog-card-home,.fq,.ac2,.pr-card,.mc,.cc,.step');
+  if(!('IntersectionObserver' in window)){return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  var seen=new Map();
+  els.forEach(function(el){
+    el.classList.add('rv');
+    var p=el.parentElement,k=seen.get(p)||0;
+    el.style.transitionDelay=Math.min(k*70,420)+'ms';
+    seen.set(p,k+1);
+    io.observe(el);
+  });
+})();
+
+(function(){
+  var gis=Array.prototype.slice.call(document.querySelectorAll('.gi img'));
+  if(!gis.length)return;
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Galleria foto');
+  lb.innerHTML='<button class="lb-x" aria-label="Chiudi">\u2715</button><button class="lb-p" aria-label="Foto precedente">\u2039</button><img alt=""/><button class="lb-n" aria-label="Foto successiva">\u203A</button><div class="lb-c"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'),cn=lb.querySelector('.lb-c'),idx=0;
+  function show(i){idx=(i+gis.length)%gis.length;im.src=gis[idx].getAttribute('src');im.alt=gis[idx].alt;cn.textContent=(idx+1)+' / '+gis.length}
+  function openLb(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+  function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+  var srcs=gis.map(function(g){return g.getAttribute('src')});
+  document.addEventListener('click',function(e){
+    if(window._gDrag)return;
+    var gi=e.target.closest('.gi');if(!gi)return;
+    var img=gi.querySelector('img');if(!img)return;
+    var i=srcs.indexOf(img.getAttribute('src'));
+    if(i>-1)openLb(i);
+  });
+  lb.querySelector('.lb-x').addEventListener('click',closeLb);
+  lb.querySelector('.lb-p').addEventListener('click',function(e){e.stopPropagation();show(idx-1)});
+  lb.querySelector('.lb-n').addEventListener('click',function(e){e.stopPropagation();show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){if(d>0){show(idx-1)}else{show(idx+1)}}tx=null},{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=matchMedia('(pointer: fine)').matches;
+
+/* barra progresso scroll */
+var pb=document.createElement('div');pb.className='spb';document.body.appendChild(pb);
+var hc=document.querySelector('.hc'),hscr=document.querySelector('.hscr'),ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    pb.style.width=(max>0?(scrollY/max*100):0)+'%';
+    if(!RM&&scrollY<innerHeight){
+      if(hc){hc.style.transform='translateY('+scrollY*.12+'px)';hc.style.opacity=Math.max(1-scrollY/1200,0)}
+      if(hscr)hscr.style.opacity=Math.max(1-scrollY/300,0);
+    }
+    ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* titoli parola per parola */
+if(!RM){
+  document.querySelectorAll('.st').forEach(function(el){
+    var words=el.textContent.split(/(\s+)/);el.textContent='';
+    var wi=0;
+    words.forEach(function(w){
+      if(/^\s+$/.test(w)){el.appendChild(document.createTextNode(w));return}
+      var o=document.createElement('span');o.className='wm';
+      var s=document.createElement('span');s.className='wi';s.textContent=w;
+      s.style.transitionDelay=(wi*70)+'ms';wi++;
+      o.appendChild(s);el.appendChild(o);
+    });
+  });
+  var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ttl-in');tio.unobserve(e.target)}})},{threshold:.4});
+  document.querySelectorAll('.st').forEach(function(el){tio.observe(el)});
+}
+
+/* contatori statistiche */
+var sb=document.querySelector('.statsb');
+if(sb&&!RM){
+  var cdone=false;
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!cdone){cdone=true;cio.disconnect();
+      document.querySelectorAll('.stn').forEach(function(el){
+        var m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+        var end=+m[1],suf=m[2],t0=null;
+        function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);var k=1-Math.pow(1-p,3);el.textContent=Math.round(end*k)+suf;if(p<1)requestAnimationFrame(tick)}
+        requestAnimationFrame(tick);
+      });
+    }})},{threshold:.4});
+  cio.observe(sb);
+}
+
+/* foglie fluttuanti nel hero */
+var hero=document.getElementById('home');
+if(hero&&!RM){
+  var cv=document.createElement('canvas');cv.className='hleaf';
+  hero.insertBefore(cv,hero.querySelector('.hc'));
+  var ctx=cv.getContext('2d'),W,H;
+  function rs(){W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight}
+  rs();addEventListener('resize',rs);
+  var N=innerWidth<700?7:12,ls=[];
+  for(var i=0;i<N;i++)ls.push({x:Math.random(),y:Math.random(),s:8+Math.random()*10,a:Math.random()*6.28,va:(Math.random()-.5)*.02,vy:.15+Math.random()*.3,vx:-.05-Math.random()*.15,ph:Math.random()*6.28});
+  var t=0;
+  (function anim(){
+    t+=.016;ctx.clearRect(0,0,W,H);
+    ls.forEach(function(l){
+      l.y+=l.vy/H*2;l.x+=(l.vx+Math.sin(t+l.ph)*.08)/W*2;l.a+=l.va;
+      if(l.y>1.05){l.y=-.05;l.x=Math.random()}
+      if(l.x<-.05)l.x=1.05;
+      ctx.save();ctx.translate(l.x*W,l.y*H);ctx.rotate(l.a);ctx.globalAlpha=.15;ctx.fillStyle='#9de97d';
+      ctx.beginPath();ctx.moveTo(0,-l.s/2);ctx.quadraticCurveTo(l.s*.6,0,0,l.s/2);ctx.quadraticCurveTo(-l.s*.6,0,0,-l.s/2);ctx.fill();ctx.restore();
+    });
+    requestAnimationFrame(anim);
+  })();
+}
+
+/* tilt 3D card (solo mouse) */
+if(FINE&&!RM){
+  document.querySelectorAll('.sc,.blog-card-home').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect();
+      var rx=((e.clientY-r.top)/r.height-.5)*-7,ry=((e.clientX-r.left)/r.width-.5)*7;
+      c.style.transform='perspective(900px) translateY(-5px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+  /* CTA magnetico */
+  var mg=document.querySelector('.hcta');
+  if(mg){
+    mg.addEventListener('pointermove',function(e){
+      var r=mg.getBoundingClientRect();
+      mg.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)';
+    });
+    mg.addEventListener('pointerleave',function(){mg.style.transform=''});
+  }
+}
+
+/* cursore personalizzato (desktop) */
+if(FINE&&innerWidth>=900&&!RM){
+  document.documentElement.classList.add('cc');
+  var cd=document.createElement('div');cd.className='curd';
+  var cr=document.createElement('div');cr.className='curr';
+  document.body.appendChild(cd);document.body.appendChild(cr);
+  var mx=-100,my=-100,rx2=-100,ry2=-100;
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;cd.style.transform='translate('+mx+'px,'+my+'px)'});
+  (function cf(){rx2+=(mx-rx2)*.16;ry2+=(my-ry2)*.16;cr.style.transform='translate('+rx2+'px,'+ry2+'px)';requestAnimationFrame(cf)})();
+  document.querySelectorAll('a,button,summary,.gi').forEach(function(el){
+    el.addEventListener('pointerenter',function(){cr.classList.add('big')});
+    el.addEventListener('pointerleave',function(){cr.classList.remove('big')});
+  });
+}
+
+/* gallery a scorrimento automatico */
+var rows=document.querySelectorAll('.grow');
+if(rows.length&&!RM){
+  rows.forEach(function(row){
+    row.classList.add('mz');
+    var tr=row.querySelector('.gtrack');
+    Array.prototype.slice.call(tr.children).forEach(function(el){
+      var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c);
+    });
+    var dir=+row.getAttribute('data-dir')||1,spd=+row.getAttribute('data-speed')||.55,x=Math.random()*300,vel=0,dragging=false,px=0,moved=0,half=0;
+    function hw(){half=tr.scrollWidth/2}
+    hw();addEventListener('resize',hw);
+    row.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;moved=0;vel=0;try{row.setPointerCapture(e.pointerId)}catch(err){}});
+    row.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-px;px=e.clientX;x-=dx;moved+=Math.abs(dx);vel=-dx;if(moved>8)window._gDrag=true});
+    function up(){dragging=false;setTimeout(function(){window._gDrag=false},80)}
+    row.addEventListener('pointerup',up);row.addEventListener('pointercancel',up);
+    (function loop(){
+      if(!dragging){x+=spd*dir+vel;vel*=.94;if(Math.abs(vel)<.02)vel=0}
+      if(half>0){x=((x%half)+half)%half}
+      tr.style.transform='translate3d('+(-x)+'px,0,0)';
+      requestAnimationFrame(loop);
+    })();
+  });
+}
+
+/* calendario stagionale */
+var stabs=document.querySelectorAll('.seas-t'),spans=document.querySelectorAll('.seas-p');
+if(stabs.length){
+  function selS(k){
+    stabs.forEach(function(b){var on=b.getAttribute('data-s')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    spans.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-s')===k)});
+  }
+  stabs.forEach(function(b){b.addEventListener('click',function(){selS(b.getAttribute('data-s'))})});
+  var mn=new Date().getMonth()+1;
+  selS(mn>=3&&mn<=5?'pri':mn>=6&&mn<=8?'est':mn>=9&&mn<=11?'aut':'inv');
+}
+
+/* FAQ apertura fluida */
+if(!RM){
+  document.querySelectorAll('.fq').forEach(function(d){
+    var s=d.querySelector('summary'),c=d.querySelector('.fa');
+    if(!s||!c)return;
+    s.addEventListener('click',function(e){
+      e.preventDefault();
+      if(d.open){
+        c.style.maxHeight=c.scrollHeight+'px';
+        requestAnimationFrame(function(){c.style.maxHeight='0px'});
+        c.addEventListener('transitionend',function h(){d.open=false;c.style.maxHeight='';c.removeEventListener('transitionend',h)});
+      }else{
+        d.open=true;
+        var target=c.scrollHeight;
+        c.style.maxHeight='0px';
+        requestAnimationFrame(function(){c.style.maxHeight=target+'px'});
+        c.addEventListener('transitionend',function h(){c.style.maxHeight='';c.removeEventListener('transitionend',h)});
+      }
+    });
+  });
+}
+})();
+</script>
 </body>
 </html>
