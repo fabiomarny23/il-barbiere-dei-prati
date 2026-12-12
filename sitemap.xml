@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.ilbarbieredeiprati.it/</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -35,6 +35,48 @@
       <image:loc>https://www.ilbarbieredeiprati.it/images/gallery-5.jpg</image:loc>
       <image:title>Prato rigoglioso con giardino panoramico</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/impianti-irrigazione-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/impianti-antizanzare-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/prato-a-rotoli-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/potatura-siepi-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/progettazione-giardini-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/servizi/trattamenti-fitosanitari-brescia-bergamo.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.ilbarbieredeiprati.it/blog/</loc>

@@ -1,0 +1,50 @@
+/* Pagine servizio: base blog.css + stile della home (palette, nav, card, footer) */
+:root{--gd:#1f4a1a;--gm:#356e2e;--gl:#57a94b;--gp:#eef5ec;--gmt:#d8ead3;--cream:#faf9f4;--td:#152613;--tm:#47603f;--tl:#7d967a;--w:#ffffff;--ink:#0d1f0b;--sh:0 2px 8px rgba(21,38,19,.06),0 14px 36px rgba(21,38,19,.10);--shl:0 4px 16px rgba(21,38,19,.08),0 28px 72px rgba(21,38,19,.18);--r:20px;--rs:12px;--ease:cubic-bezier(.16,1,.3,1)}
+
+/* NAV come in home */
+nav{background:rgba(250,249,244,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(216,234,211,.8);height:66px}
+.na{display:flex;align-items:center;gap:8px}
+.nl img{width:40px;height:40px;filter:drop-shadow(0 2px 6px rgba(31,74,26,.25));transition:transform .3s var(--ease)}
+.nl:hover img{transform:rotate(-8deg) scale(1.08)}
+.nl-t{font-family:'Playfair Display',serif;font-size:14px;letter-spacing:.01em}
+.nb{padding:9px 16px;font-weight:600;transition:all .25s var(--ease)}
+.nb:hover{background:var(--gp);transform:translateY(-1px)}
+.nb.p{background:linear-gradient(135deg,var(--gl),var(--gm));border-color:transparent;box-shadow:0 4px 14px rgba(87,169,75,.35)}
+.nb.p:hover{background:linear-gradient(135deg,var(--gm),var(--gd));box-shadow:0 6px 20px rgba(31,74,26,.4)}
+@media(max-width:560px){.nl-t{display:none}.nb.tel{display:none}}
+
+/* HERO con foto e velatura fredda */
+.art-head.svc{background:linear-gradient(160deg,rgba(13,31,11,.86) 0%,rgba(31,74,26,.72) 55%,rgba(21,38,19,.55) 100%),var(--hero) center/cover no-repeat;padding:120px 20px 64px}
+.art-head.svc::before,.art-head.svc::after{display:none}
+.art-head.svc .art-h1{font-size:clamp(30px,6vw,48px)}
+
+/* Box "In breve" */
+.brief{background:var(--w);border:1px solid var(--gmt);border-left:4px solid var(--gl);border-radius:var(--rs);padding:20px 22px;box-shadow:var(--sh);margin-bottom:8px}
+.brief p{margin:0}
+
+/* Tabelle, CTA, FAQ con raggi e ombre della home */
+.art-body table{border-radius:var(--rs);box-shadow:var(--sh)}
+.cta-box{border-radius:var(--r);box-shadow:var(--shl)}
+.cta-box::before{content:none}
+.fq{border:1px solid var(--gmt)}
+
+/* Card servizi come in home */
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.rel-grid{grid-template-columns:1fr}}
+.rel-card{position:relative;background:var(--cream);border:1px solid var(--gmt);border-radius:var(--r);padding:20px 20px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s,background .35s}
+.rel-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gm),var(--gl));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.rel-card:hover{transform:translateY(-5px);box-shadow:var(--shl);border-color:transparent;background:var(--w)}
+.rel-card:hover::before{transform:scaleX(1)}
+
+/* Footer come in home */
+footer{background:var(--ink);padding:28px 24px}
+footer p{font-size:12px;color:rgba(255,255,255,.4)}
+footer a{color:rgba(255,255,255,.4)}
+.flinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.flinks a{color:rgba(255,255,255,.55);font-size:13px}
+
+/* WhatsApp flottante come in home */
+.wa-float{position:fixed;right:26px;bottom:26px;z-index:300;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .3s var(--ease)}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:560px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}}
