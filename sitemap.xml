@@ -79,6 +79,48 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-valtrompia-lumezzane.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-brescia-citta.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-franciacorta-iseo.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-lago-di-garda.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-pianura-bresciana.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ilbarbieredeiprati.it/zone/giardiniere-bergamo.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.ilbarbieredeiprati.it/blog/</loc>
     <lastmod>2026-06-22</lastmod>
     <changefreq>weekly</changefreq>
