@@ -40,7 +40,14 @@ Il Barbiere dei Prati è un'azienda di giardinaggio professionale fondata da San
 - Provincia di Brescia (sede principale: Lumezzane)
 - Provincia di Bergamo
 
-Comuni serviti (tra gli altri): Brescia, Lumezzane, Gussago, Concesio, Villa Carcina, Sarezzo, Gardone Val Trompia, Rezzato, Botticino, Iseo, Salò, Desenzano del Garda, Bergamo, Seriate, Dalmine — e tutti i comuni delle due province.
+Comuni dove interveniamo regolarmente, per zona (e tutti gli altri comuni delle due province):
+- Valtrompia e Lumezzane (sede): Lumezzane, Sarezzo, Ponte Zanano, Villa Carcina, Gardone Val Trompia, Marcheno, Brozzo, Concesio, Nave, Agnosine, Odolo
+- Brescia città e dintorni: Brescia, Gussago, Cellatica, Roncadelle, Rezzato, Botticino
+- Franciacorta e Lago d'Iseo: Iseo, Ome, Monticelli Brusati, Rodengo Saiano
+- Lago di Garda: Salò, Desenzano del Garda, Valtenesi
+- Provincia di Bergamo: Bergamo, Seriate, Dalmine
+
+Non serviamo la provincia di Piacenza né altre province fuori da Brescia e Bergamo.
 
 ## Servizi Offerti
 
